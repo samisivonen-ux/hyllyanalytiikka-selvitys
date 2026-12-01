@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/samisivonen-ux/hyllyanalytiikka-selvitys/schema/realogrammi.schema.json",
+  "title": "Hyllypaikkahavainto",
+  "description": "Luonnos: yksi realogrammin havainto yhdestä hyllypaikasta yhdellä ajanhetkellä.",
+  "type": "object",
+  "required": ["hyllypaikka_id", "aikaleima", "lahde", "sijainti", "lappu", "taytto", "luotettavuus"],
+  "properties": {
+    "hyllypaikka_id": {
+      "type": "string",
+      "description": "Pysyvä tunniste, esim. myymala/kaytava/hyllyvali/taso/paikka"
+    },
+    "hierarkia": {
+      "type": "object",
+      "properties": {
+        "myymala": { "type": "string" },
+        "kaytava": { "type": "string" },
+        "hyllyvali": { "type": "string" },
+        "hyllytaso": { "type": "integer", "minimum": 0 },
+        "jarjestys": { "type": "integer", "minimum": 0, "description": "Hyllypaikan järjestys hyllytasolla vasemmalta" }
+      }
+    },
+    "kaluste": {
+      "type": "string",
+      "enum": ["hylly", "viisto_hylly", "piikki", "kylmakaappi_lasiovi", "massatuotepaikka", "muu"]
+    },
+    "aikaleima": { "type": "string", "format": "date-time" },
+    "lahde": {
+      "type": "string",
+      "enum": ["mobiili", "hyllykamera", "kattokamera", "ptz", "robotti"]
+    },
+    "sijainti": {
+      "type": "object",
+      "description": "Myymälän koordinaatisto, senttimetreinä",
+      "required": ["vasen_reuna_cm", "oikea_reuna_cm"],
+      "properties": {
+        "vasen_reuna_cm": { "$ref": "#/$defs/piste3d" },
+        "oikea_reuna_cm": { "$ref": "#/$defs/piste3d" },
+        "hyllyn_syvyys_cm": { "type": "number", "minimum": 0 },
+        "tason_kallistus_astetta": { "type": "number" }
+      }
+    },
+    "odotettu": {
+      "type": "object",
+      "description": "Planogrammista",
+      "properties": {
+        "ean": { "type": "string" },
+        "leveys_cm": { "type": "number" },
+        "nakyvat_tuotteet": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "havaittu": {
+      "type": "object",
+      "properties": {
+        "tuotteet": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ean": { "type": "string" },
+              "maara": { "type": "integer", "minimum": 0 },
+              "asento": { "type": "string", "enum": ["pysty", "vaaka", "kyljellaan", "poikittain", "pahvikotelossa", "roikkuu", "epamaarainen"] },
+              "luotettavuus": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "lappu": {
+      "type": "object",
+      "required": ["tila"],
+      "properties": {
+        "tila": {
+          "type": "string",
+          "enum": ["ok", "siirtynyt", "puuttuu", "vaara_tuote", "esl_linkittamaton"]
+        },
+        "asento": { "type": "string", "enum": ["alhaalla_vasemmalla", "ylhaalla_vasemmalla", "piikin_paassa"] },
+        "luettu_ean": { "type": "string" },
+        "luettu_hinta": { "type": "number" },
+        "esl_id": { "type": "string" }
+      }
+    },
+    "taytto": {
+      "type": "object",
+      "required": ["tila"],
+      "properties": {
+        "etureuna": { "type": "number", "minimum": 0, "maximum": 1 },
+        "syvyys": { "type": "number", "minimum": 0, "maximum": 1 },
+        "tilavuus": { "type": "number", "minimum": 0, "maximum": 1, "description": "Massatuotepaikoille" },
+        "tila": { "type": "string", "enum": ["tyhja", "vahissa", "riittava", "ei_tiedossa"] }
+      }
+    },
+    "luotettavuus": {
+      "type": "object",
+      "properties": {
+        "hyllypaikka": { "type": "number", "minimum": 0, "maximum": 1 },
+        "tuote": { "type": "number", "minimum": 0, "maximum": 1 },
+        "taytto": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "kasittely": {
+      "type": "string",
+      "enum": ["automaattinen", "vlm", "ihminen"],
+      "description": "Kuka teki lopullisen tulkinnan"
+    }
+  },
+  "$defs": {
+    "piste3d": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    }
+  }
+}
