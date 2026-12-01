@@ -20,6 +20,20 @@ Selvitys siitä, missä kuva-analytiikka on joulukuussa 2026, kun tavoitteena on
 6. **Hyperspektri** sopii tuoreuden arviointiin, ei tunnistukseen eikä täyttöasteeseen. Myymälän LED-valo ei juuri sisällä lähi-infrapunaa, joten tarvitaan oma valaistus – monispektri voi riittää. → [Hyperspektri](docs/hyperspektri.md)
 7. **Robotiikka:** skannausrobotit ovat laajassa käytössä, juomien täyttö kylmäkaapin takaa on tuotannossa Japanissa, ja humanoidit ovat etäohjattuja pilotteja. Kylmäjuomat on luonteva ensimmäinen tuoteryhmä. → [Realogrammi ja robotiikka](docs/realogrammi-ja-robotiikka.md)
 
+## Laajennus: myymälän teknologiaympäristö, robotiikka ja sääntely (1.12.2026)
+
+8. **Ohjelmisto ja data ovat kasvaneet tasaisemmin kuin pääomaa vaativa laitteisto.** Kassaton kauppa, älykärryt ja keskitetyt robottivarastot ovat vetäytyneet (Amazon, Instacart Caper, Kroger × Ocado), kun taas ESL-alustat ja hyllydata kasvavat. → [Myymäläteknologiat](docs/myymalateknologiat.md)
+9. **ESL-lappu on muuttumassa myymälän data- ja sijaintialustaksi:** Pick to Light, robottien havainnot ESL-järjestelmään (Simbe × SOLUM) ja hyllykamerat (VusionGroup). Hankinnassa ratkaisevat avoimet rajapinnat ja datan omistus. → [ESL-toimittajat](docs/esl-toimittajat.md), [Digital signage](docs/digital-signage.md)
+10. **Syvyysanturi kuuluu kuvaajalle, ei hyllyyn.** Hyllyyn asennetut ToF- ja painoanturit jäivät kapeiksi; Amazonin uusin Just Walk Out toimii pelkillä kameroilla. → [ToF ja paineanturit](docs/tof-ja-painesensorit.md)
+11. **Sääntely suosii hyllyn tilan mittaamista, ei työntekijän seurantaa.** Tekoälyasetuksen työelämää koskevat vaatimukset, CRA, NIS2 ja työelämän tietosuojalaki kannattaa huomioida jo suunnittelussa. → [Sääntely](docs/saantely.md)
+12. **Robotiikka:** havainnointi skaalautuu tuhansiin robotteihin, täyttö toimii rajatussa tilassa (FamilyMart koko ketjuun 2027), humanoidit ovat ohjattuja pilotteja. Tutkimuksen mukaan paraskin myymälän täyttörobotti on yhä ihmistä hitaampi. → [Pilotit](docs/hyllyrobotiikka-pilotit.md), [Tutkimus](docs/tutkimus-ja-rahoitus.md)
+13. **Puettava kamera voi tuottaa realogrammin työn sivutuotteena.** Augmodon mukaan noin 80 % älylasien arvosta oli dataa, jonka sai rintakameralla. → [Älylasit](docs/alylasit-ja-puettavat.md)
+14. **Humanoideihin virtaa ennätysmäärä rahaa**, mutta päätökset, jotka kannattavat kaikissa tulevaisuuskuvissa, ovat realogrammi, avoimet rajapinnat ja yksityisyyden suoja. → [Konferenssit ja skenaariot](docs/konferenssit-ja-skenaariot.md)
+15. **Mittaa hyllyä, älä ihmistä.** Tutkimusnäytön mukaan tiimikannustin ja vakaa työvuorosuunnittelu tehostavat, sähköinen suorituksen seuranta ei. → [Myymälätyön tehokkuus](docs/myymalatyon-tehokkuus.md)
+16. **Suomen pitkissä logistiikkaketjuissa** suurin vipu on myymälän havaittu hyllytila täydennyksen ja keräilyn ohjauksessa. → [Suomen logistiikkaketjut](docs/suomen-logistiikkaketjut.md)
+
+> Laajennuksen lähdeluettelo on osin kesken: robotiikan, tutkimuksen ja älylasien lähteet on linkitetty, muiden täydennetään seuraavassa päivityksessä. Ks. [lähteet](docs/lahteet.md#laajennus-1122026).
+
 ## Kokonaisarkkitehtuuri
 
 ```mermaid
@@ -73,6 +87,17 @@ flowchart TB
 | [docs/kiinteat-ja-ptz-kamerat.md](docs/kiinteat-ja-ptz-kamerat.md) | Hyllykamerat, kattokamerat, PTZ, työelämän yksityisyys |
 | [docs/hyperspektri.md](docs/hyperspektri.md) | Käyttökohteet, valaistusongelma, monispektri, laitteet |
 | [docs/realogrammi-ja-robotiikka.md](docs/realogrammi-ja-robotiikka.md) | Tietomalli, lähteiden yhdistäminen, robotiikan tila ja polku |
+| [docs/myymalateknologiat.md](docs/myymalateknologiat.md) | Myymälätekniikka laajasti: ESL, RFID, paikannus, kassat, automaattivarastot, elinkaarensa päässä olevat ratkaisut |
+| [docs/digital-signage.md](docs/digital-signage.md) | Digital signage myymälätyön tehostajana ja retail mediana |
+| [docs/esl-toimittajat.md](docs/esl-toimittajat.md) | ESL-toimittajien syvävertailu: monikanavaisuus nyt ja visio |
+| [docs/tof-ja-painesensorit.md](docs/tof-ja-painesensorit.md) | Mitä tapahtui ToF-, paino- ja lattia-antureille |
+| [docs/saantely.md](docs/saantely.md) | EU:n tekoälyasetus, CRA, NIS2, RED, konedirektiivi, Data Act, tietosuoja |
+| [docs/hyllyrobotiikka-pilotit.md](docs/hyllyrobotiikka-pilotit.md) | Hyllytysrobotiikan pilotit ja lopputulemat 2024–2026 |
+| [docs/tutkimus-ja-rahoitus.md](docs/tutkimus-ja-rahoitus.md) | Akateeminen ja EU-rahoitteinen tutkimus: historia, nykytila, suositukset |
+| [docs/alylasit-ja-puettavat.md](docs/alylasit-ja-puettavat.md) | Älylasit ja puettavat kamerat datan keruussa ja työn ohjauksessa |
+| [docs/konferenssit-ja-skenaariot.md](docs/konferenssit-ja-skenaariot.md) | NRF, EuroShop, GTC, rahoitus ja vaihtoehtoiset tulevaisuuskuvat |
+| [docs/myymalatyon-tehokkuus.md](docs/myymalatyon-tehokkuus.md) | Tutkimusnäyttö kannustimista ja mittaamisesta |
+| [docs/suomen-logistiikkaketjut.md](docs/suomen-logistiikkaketjut.md) | Pitkien logistiikkaketjujen tehostaminen Suomessa |
 | [schema/realogrammi.schema.json](schema/realogrammi.schema.json) | Luonnos realogrammin hyllypaikkahavainnon tietomalliksi |
 | [docs/lahteet.md](docs/lahteet.md) | Lähteet |
 
